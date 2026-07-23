@@ -1,0 +1,92 @@
+import { certifications, education, sections, ui } from "@/content";
+import { formatRange } from "@/lib/dates";
+import { Bullet } from "../Bullet";
+import { Panel } from "../Panel";
+import { Reveal } from "../Reveal";
+import { RichText } from "../RichText";
+import { SectionShell } from "../SectionShell";
+import { Tag } from "../Tag";
+
+export function Education() {
+  return (
+    <SectionShell id="education" meta={sections.education}>
+      <Reveal>
+        <Panel as="article" className="edu">
+          <header className="edu__head">
+            <div>
+              <h3 className="text-h3 edu__org">{education.org}</h3>
+              <p className="edu__award mono">
+                <RichText value={education.award} />
+              </p>
+            </div>
+            <div className="edu__meta">
+              <p className="edu__when mono">
+                {formatRange(education.start, education.end)}
+              </p>
+              <p className="edu__location mono">{education.location}</p>
+            </div>
+          </header>
+
+          <dl className="edu__facts">
+            <div className="edu__fact">
+              <dt className="edu__fact-key mono">{ui.concentrationsLabel}</dt>
+              <dd className="edu__fact-value text-body-s">
+                {education.concentrations.join(" · ")}
+              </dd>
+            </div>
+            <div className="edu__fact">
+              <dt className="edu__fact-key mono">{ui.cwaLabel}</dt>
+              <dd className="edu__fact-value text-body-s">
+                <RichText value={education.cwa} />
+              </dd>
+            </div>
+            <div className="edu__fact">
+              <dt className="edu__fact-key mono">{ui.courseworkLabel}</dt>
+              <dd className="edu__fact-value text-body-s">
+                {education.coursework.join(" · ")}
+              </dd>
+            </div>
+          </dl>
+
+          <ul className="bullet-list edu__highlights">
+            {education.highlights.map((highlight, index) => (
+              <Bullet key={index}>
+                <RichText value={highlight} />
+              </Bullet>
+            ))}
+          </ul>
+
+          <ul className="tag-list edu__tags">
+            {education.tags.map((tag, index) => (
+              <Tag key={index}>
+                <RichText value={tag} />
+              </Tag>
+            ))}
+          </ul>
+        </Panel>
+      </Reveal>
+
+      <h3 className="text-h4 certs__heading">{ui.certsHeading}</h3>
+      <ul className="certs">
+        {certifications.map((cert, index) => (
+          <Reveal key={cert.name} as="li" index={index}>
+            <Panel className="cert">
+              <p className="cert__name text-h4">{cert.name}</p>
+              <p className="cert__issuer mono">{cert.issuer}</p>
+              {cert.year !== undefined && (
+                <p className="cert__year mono">
+                  <RichText value={cert.year} />
+                </p>
+              )}
+              {cert.verifyUrl !== undefined && (
+                <a className="cert__verify mono" href={cert.verifyUrl}>
+                  {cert.verifyLabel ?? ui.verifyFallback}
+                </a>
+              )}
+            </Panel>
+          </Reveal>
+        ))}
+      </ul>
+    </SectionShell>
+  );
+}

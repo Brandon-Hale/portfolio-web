@@ -695,4 +695,114 @@
     gap: var(--space-2);
     color: var(--color-ink-2);
   }
+
+  .edu { padding: var(--space-5); }
+
+  .edu__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-4);
+    border-bottom: var(--border-w) solid var(--color-ink);
+  }
+
+  .edu__org { margin: 0; }
+  .edu__award { margin: var(--space-2) 0 0; font-size: 0.8125rem; color: var(--color-ink-3); }
+  .edu__meta { text-align: right; flex: none; }
+  .edu__when { margin: 0; font-size: 0.75rem; }
+  .edu__location { margin: var(--space-1) 0 0; font-size: 0.75rem; color: var(--color-ink-3); }
+
+  .edu__facts { margin: 0 0 var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+
+  .edu__fact { display: grid; gap: var(--space-1); }
+
+  @media (min-width: 700px) {
+    .edu__fact { grid-template-columns: 140px 1fr; gap: var(--space-4); }
+  }
+
+  .edu__fact-key {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  .edu__fact-value { margin: 0; color: var(--color-ink-2); }
+  .edu__tags { margin-top: var(--space-4); }
+
+  .certs__heading { margin: var(--space-7) 0 var(--space-4); }
+
+  .certs {
+    display: grid;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (min-width: 700px) {
+    .certs { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .cert { padding: var(--space-4); }
+  .cert__name { margin: 0; }
+  .cert__issuer { margin: var(--space-2) 0 0; font-size: 0.75rem; color: var(--color-ink-3); }
+  .cert__year { margin: var(--space-1) 0 0; font-size: 0.75rem; color: var(--color-ink-3); }
+
+  .cert__verify {
+    display: inline-block;
+    margin-top: var(--space-3);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid var(--color-cyan);
+  }
+
+  .volunteer-grid { display: grid; gap: var(--space-5); }
+
+  @media (min-width: 900px) {
+    .volunteer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .vol { padding: var(--space-5); }
+  .vol__org { margin: 0; }
+  .vol__role { margin: var(--space-2) 0 0; font-size: 0.75rem; color: var(--color-ink-3); }
+  .vol__when { margin: var(--space-1) 0 var(--space-4); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); }
+
+  .about { max-width: var(--measure); }
+  .about__para { margin: 0 0 var(--space-4); }
+  .about__signoff { font-size: 0.8125rem; color: var(--color-ink-3); }
+
+  .contact__shout { margin: 0; }
+  .contact__line { display: block; }
+  .contact__lede { margin: var(--space-6) 0 0; max-width: var(--measure); }
+
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-6) 0 0;
+  }
+
+  .contact__link {
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--color-cyan);
+  }
+
+  .contact__actions { margin-top: var(--space-6); }
+
+  .contact__colophon {
+    margin: var(--space-8) 0 0;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
 }
