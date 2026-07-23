@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 /**
- * Design tokens for the neo-brutalist system. Values are ported from the
- * approved reference direction (see docs/superpowers/specs/2026-07-23-...).
+ * Design tokens for the neo-brutalist system. This block is the specification:
+ * every colour, border weight, shadow offset, type size and easing curve is
+ * decided here. Compose these; do not invent new values.
  *
  * The hard offset shadow is the signature of the system: it never gets a blur
  * radius and is never a colour other than ink.
@@ -790,10 +791,24 @@
   }
 
   .contact__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     font-size: 0.8125rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    border-bottom: 2px solid var(--color-cyan);
+  }
+
+  /* The rule sits under the label alone, so the mark is not struck through. */
+  .contact__label { border-bottom: 2px solid var(--color-cyan); }
+
+  .contact__icon { width: 1.125rem; height: 1.125rem; }
+
+  /* Marks inherit the ink of whatever they sit beside and never shrink. */
+  .icon {
+    display: block;
+    flex: none;
+    fill: currentColor;
   }
 
   .contact__actions { margin-top: var(--space-6); }
@@ -805,136 +820,4 @@
     text-transform: uppercase;
     color: var(--color-ink-3);
   }
-}
-
-/**
- * The print CV. This is the only CV artefact, so it must stay accurate.
- * Everything decorative is removed: colour, shadows, the ticker, the nav and
- * every interactive affordance. Brandon's mobile number appears nowhere in the
- * content, so it cannot leak here.
- *
- * This block MUST stay last in the file. Tailwind 3.4 flattens `@layer base`
- * and `@layer components` into plain unlayered CSS at build time — there are no
- * real cascade layers in the shipped stylesheet — so these rules win on source
- * order plus selective !important, not on layer precedence. Moving this block
- * earlier, or nesting it inside a @layer, silently loses that precedence with
- * no build error to catch it.
- */
-@media print {
-  :root {
-    --color-ink: #000;
-    --color-ink-2: #000;
-    --color-ink-3: #333;
-    --color-paper: #fff;
-    --color-paper-2: #fff;
-    --color-cyan: #000;
-    --color-cyan-pale: #fff;
-    --border-w: 1px;
-    --shadow: none;
-    --shadow-lg: none;
-    --shadow-press: none;
-    --gutter: 0;
-    /* The shell runs full width on paper, so prose should too rather than
-       leaving a blank right margin beside a 68ch column. */
-    --measure: none;
-    --space-9: 1.2rem;
-    --space-10: 1.2rem;
-  }
-
-  body {
-    background: #fff;
-    color: #000;
-    font-size: 10.5pt;
-    line-height: 1.38;
-  }
-
-  .nav,
-  .marquee,
-  .skip-link,
-  .btn,
-  .hero__actions,
-  .contact__actions,
-  .contact__colophon,
-  .project__link,
-  .cert__verify {
-    display: none !important;
-  }
-
-  /* Reveals must never leave content hidden on paper. */
-  [data-animate] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .panel,
-  [data-panel] {
-    box-shadow: none !important;
-    border: 1px solid #000 !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .section {
-    padding-block: var(--space-5);
-    break-inside: auto;
-  }
-
-  .section + .section { border-top: 1px solid #000; }
-
-  .shell { max-width: none; padding-inline: 0; }
-
-  /* The cyan slab and every other cyan fill flatten to plain type. */
-  .slab,
-  .spec__heading,
-  .role__own {
-    background: transparent !important;
-    color: #000 !important;
-    border-color: #000 !important;
-    padding-inline: 0;
-  }
-
-  .bullet::before {
-    background: #000 !important;
-    border-color: #000 !important;
-  }
-
-  .rich-todo {
-    background: transparent !important;
-    border-bottom: 1px solid #000;
-  }
-
-  .rich-accent { text-decoration-color: #000; }
-
-  .text-display { font-size: 24pt; }
-  .text-h1 { font-size: 18pt; }
-  .text-h2 { font-size: 14pt; }
-  .text-h3 { font-size: 12pt; }
-  .text-h4 { font-size: 11pt; }
-  .text-lead { font-size: 11pt; }
-  .text-metric { font-size: 16pt; }
-
-  .proof-grid,
-  .skill-grid {
-    border-left: 1px solid #000;
-    border-top: 1px solid #000;
-  }
-
-  .proof-cell,
-  .skill-cell {
-    border-right: 1px solid #000;
-    border-bottom: 1px solid #000;
-    break-inside: avoid;
-  }
-
-  a[href^="http"]::after {
-    content: " (" attr(href) ")";
-    font-size: 8pt;
-    word-break: break-all;
-  }
-
-  a[href^="mailto"]::after { content: ""; }
-
-  /* --color-paper-2 flattens to white in print, which would make the spec
-     table's row dividers invisible on paper. */
-  .spec__row { border-bottom: 1px solid #000; }
 }

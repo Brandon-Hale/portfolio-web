@@ -1,9 +1,7 @@
-"use client";
-
 import { nav, profile, ui } from "@/content";
 import { Button } from "../Button";
 
-/** Sticky header. Client because the CV action calls window.print(). */
+/** Sticky header. */
 export function Nav() {
   return (
     <header className="nav">
@@ -18,8 +16,8 @@ export function Nav() {
             </a>
           ))}
         </nav>
-        <Button variant="primary" onClick={() => window.print()}>
-          {ui.cvLabel}
+        <Button variant="primary" href="#contact">
+          {ui.contactCta}
         </Button>
       </div>
     </header>

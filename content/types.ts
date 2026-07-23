@@ -2,11 +2,9 @@
  * Content model for the site. All copy lives in typed objects under content/,
  * never hardcoded in JSX (see CLAUDE.md — "Content is data").
  *
- * The prototype marks every unfilled gap with an orange `.todo` span. To carry
- * those gaps through the port faithfully — and to let a build-time check fail
- * when placeholder copy survives into production — a string that may contain a
- * gap is modelled as `Rich`: either a finished string, or a list of segments
- * where a `{ todo }` segment is an unfilled placeholder.
+ * A string that may still contain an unfilled gap is modelled as `Rich`:
+ * either a finished string, or a list of segments where a `{ todo }` segment
+ * is an unfilled placeholder.
  */
 
 /**
@@ -15,8 +13,7 @@
  * - `{ strong }` is emphasised (rendered `<strong>`, ink on muted);
  * - `{ accent }` is the band accent (rendered `<em>`, coloured by context CSS —
  *   blue in quotes and project names, flare in the contact shout);
- * - `{ todo }` is an unfilled placeholder, rendered in flare and flagged by the
- *   production content check.
+ * - `{ todo }` is an unfilled placeholder, rendered in flare.
  */
 export type Segment =
   | string
@@ -43,10 +40,7 @@ export function accent(text: string): { readonly accent: string } {
 }
 
 export interface Mark {
-  /** Fallback initials, shown when no logo file is present. */
   initials: string;
-  /** Path under /public, e.g. "/logos/rac.svg". */
-  logo?: string;
 }
 
 /** One titled period at an organisation. Used when a role had successive titles. */
@@ -146,18 +140,6 @@ export interface SkillGroup {
   items: Rich[];
 }
 
-export interface LifeStat {
-  value: Rich;
-  label: string;
-}
-
-export interface LifeCard {
-  eyebrow: Rich;
-  title: Rich;
-  body: Rich;
-  stats?: LifeStat[];
-}
-
 export interface Profile {
   name: string;
   role: string;
@@ -173,37 +155,4 @@ export interface Profile {
   email: string;
   github: string;
   linkedin: string;
-}
-
-/** Walks any content value and returns the text of every unfilled `todo` gap. */
-export function collectTodos(value: unknown, path = "content"): string[] {
-  const found: string[] = [];
-  const visit = (node: unknown, where: string): void => {
-    if (node == null) return;
-    if (typeof node === "string") return;
-    if (Array.isArray(node)) {
-      node.forEach((child, i) => visit(child, `${where}[${i}]`));
-      return;
-    }
-    if (typeof node === "object") {
-      const record = node as Record<string, unknown>;
-      if (typeof record.todo === "string") {
-        found.push(`${where}: ${record.todo}`);
-        return;
-      }
-      for (const [key, child] of Object.entries(record)) {
-        visit(child, `${where}.${key}`);
-      }
-    }
-  };
-  visit(value, path);
-  return found;
-}
-
-/** True when a Rich value contains any unfilled gap. */
-export function hasTodo(value: Rich): boolean {
-  if (typeof value === "string") return false;
-  return value.some(
-    (seg) => typeof seg === "object" && seg !== null && "todo" in seg,
-  );
 }

@@ -16,7 +16,7 @@ export const nav: NavItem[] = [
 
 export const seo = {
   url: "https://brandonhaledev.com",
-  title: "Brandon Hale — Software Engineer, Perth",
+  title: "Brandon Hale | Software Engineer, Perth",
   description:
     "Brandon Hale is a software engineer in Perth, Western Australia. Associate Software Engineer at RAC and technical co-founder of Mockingbird.",
   jobTitle: "Software Engineer",
@@ -35,8 +35,8 @@ export const heroCopy: {
   spec: { key: string; value: string }[];
 } = {
   eyebrow: "Software engineer · Perth",
-  headlineLines: ["I build software", "and", "prove it works."],
-  primaryCta: "Download CV ↓",
+  headlineLines: ["Brandon", "Hale"],
+  primaryCta: "Contact me ↓",
   secondaryCta: "See the work ↓",
   specHeading: "Engineer spec",
   spec: [
@@ -52,7 +52,7 @@ export const ui = {
   certsHeading: "Certifications",
   verifyFallback: "Verify",
   ownVenture: "Own venture",
-  cvLabel: "CV ↓",
+  contactCta: "Contact me",
   courseworkLabel: "Coursework",
   concentrationsLabel: "Concentrations",
   cwaLabel: "CWA",
@@ -78,25 +78,34 @@ export const sections: Record<string, SectionMeta> = {
 
 export type ContactLinkKey = "email" | "github" | "linkedin";
 
+/** Keys that render with a mark beside the label. */
+export type ProfileLinkKey = Exclude<ContactLinkKey, "email">;
+
 export interface ContactLink {
   key: ContactLinkKey;
+  label: string;
+}
+
+export interface ProfileLink {
+  key: ProfileLinkKey;
   label: string;
 }
 
 export const contact: {
   headlineLines: string[];
   lede: Rich;
-  links: ContactLink[];
-  cvLabel: string;
+  /** Primary action. Opens the mail client. */
+  action: ContactLink;
+  /** Profile links, each rendered with its mark. */
+  links: ProfileLink[];
   colophon: string[];
 } = {
   headlineLines: ["Let's build", "something."],
   lede: "Happy to talk about engineering roles, testing, or whatever you are trying to get shipped. Email is fastest.",
+  action: { key: "email", label: "Contact me" },
   links: [
-    { key: "email", label: "Email" },
     { key: "github", label: "GitHub" },
     { key: "linkedin", label: "LinkedIn" },
   ],
-  cvLabel: "Download CV ↓",
   colophon: ["Perth, Western Australia", "Inter & JetBrains Mono"],
 };
