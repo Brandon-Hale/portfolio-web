@@ -812,6 +812,13 @@
  * Everything decorative is removed: colour, shadows, the ticker, the nav and
  * every interactive affordance. Brandon's mobile number appears nowhere in the
  * content, so it cannot leak here.
+ *
+ * This block MUST stay last in the file. Tailwind 3.4 flattens `@layer base`
+ * and `@layer components` into plain unlayered CSS at build time — there are no
+ * real cascade layers in the shipped stylesheet — so these rules win on source
+ * order plus selective !important, not on layer precedence. Moving this block
+ * earlier, or nesting it inside a @layer, silently loses that precedence with
+ * no build error to catch it.
  */
 @media print {
   :root {
@@ -827,6 +834,9 @@
     --shadow-lg: none;
     --shadow-press: none;
     --gutter: 0;
+    /* The shell runs full width on paper, so prose should too rather than
+       leaving a blank right margin beside a 68ch column. */
+    --measure: none;
     --space-9: 1.2rem;
     --space-10: 1.2rem;
   }
@@ -923,4 +933,8 @@
   }
 
   a[href^="mailto"]::after { content: ""; }
+
+  /* --color-paper-2 flattens to white in print, which would make the spec
+     table's row dividers invisible on paper. */
+  .spec__row { border-bottom: 1px solid #000; }
 }
