@@ -11,7 +11,7 @@ const PAPER = "#fff";
 const CYAN = "#00b8d4";
 
 export default function Image() {
-  // Copy never appears literally in a .tsx — the name is split from content.
+  // The name is split rather than hardcoded so the surname can carry the slab.
   const [firstName, ...restOfName] = profile.name.split(" ");
   const lastName = restOfName.join(" ");
 

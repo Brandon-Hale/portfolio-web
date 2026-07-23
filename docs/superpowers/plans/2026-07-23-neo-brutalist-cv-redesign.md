@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- **No copy string in any `.tsx` outside `content/`.** All copy comes from typed objects in `content/`.
+- **No copy string in any `.tsx` outside `content/`.** All copy comes from typed objects in `content/`. Punctuation separators (`·`, `—`, `→`) are glyphs, not copy, and may stay inline — decided 2026-07-23.
 - **TypeScript strict. No `any`.**
 - **Server components by default.** `"use client"` only where Motion or `window.print()` requires it.
 - **Tailwind for layout and spacing only.** Colour, type and the shadow system are CSS custom properties in `app/globals.css`.
@@ -3392,7 +3392,8 @@ If a value is not in `globals.css` and not in the spec, ask before inventing it.
 ## Non-negotiables
 
 - **Content is data.** No copy hardcoded in JSX. Everything comes from typed
-  objects in `content/`.
+  objects in `content/`. Punctuation separators (`·`, `—`, `→`) are glyphs, not
+  copy, and may stay inline.
 - **The hard offset shadow never gets a blur radius**, and is never a colour
   other than ink. It is the signature of the system.
 - **Cyan is never a text colour on paper.** `#00b8d4` fails WCAG AA at small
