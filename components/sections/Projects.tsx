@@ -8,6 +8,7 @@ import { SectionHead } from "@/components/SectionHead";
 import { Tags } from "@/components/Tags";
 import { projects, sections, ui } from "@/content";
 import type { Project } from "@/content/types";
+import { formatRange } from "@/lib/dates";
 import { OUT } from "@/lib/motion";
 
 function RowInner({ project }: { project: Project }) {
@@ -16,7 +17,7 @@ function RowInner({ project }: { project: Project }) {
       <div className="mono row__top">
         <Mark mark={project.mark} small />
         <span>
-          <RichText value={project.year} />
+          <RichText value={formatRange(project.start, project.end)} />
         </span>
         <span>
           <RichText value={project.kind} />

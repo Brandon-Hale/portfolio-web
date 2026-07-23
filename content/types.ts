@@ -49,22 +49,37 @@ export interface Mark {
   logo?: string;
 }
 
+/** One titled period at an organisation. Used when a role had successive titles. */
+export interface Stint {
+  title: Rich;
+  /** "2024-01" */
+  start: string;
+  /** null means present */
+  end: string | null;
+  bullets: Rich[];
+}
+
 export interface Role {
   id: string;
   org: string;
   mark: Mark;
   title: Rich;
-  /** "2026" or "2026-01". null means present. */
+  /** "2026-04". null means present. */
   start: string | null;
-  /** null means present. */
   end: string | null;
   /** Overrides the computed date label when the dates themselves are gaps. */
   whenLabel?: Rich;
   location: string;
   bullets: Rich[];
   tags: Rich[];
-  /** Renders in flare rather than blue. Use for Brandon's own ventures. */
+  /** Brandon's own venture. Renders an "own venture" marker. */
   own?: boolean;
+  /**
+   * Successive titles at one organisation. When present, the card renders one
+   * titled group per stint and ignores `title` and `bullets` for the body;
+   * `start` and `end` still supply the card's overall date range.
+   */
+  stints?: Stint[];
 }
 
 export interface Project {
@@ -73,7 +88,9 @@ export interface Project {
   /** Optional segment rendered in the accent colour, e.g. "bird" in "Mockingbird". */
   nameAccent?: string;
   mark: Mark;
-  year: Rich;
+  role: Rich;
+  start: string;
+  end: string | null;
   kind: Rich;
   blurb: Rich;
   tags: Rich[];
@@ -84,9 +101,31 @@ export interface Education {
   org: string;
   mark: Mark;
   award: Rich;
+  start: string;
+  end: string;
   location: string;
+  concentrations: string[];
+  cwa: Rich;
+  coursework: string[];
   highlights: Rich[];
   tags: Rich[];
+}
+
+export interface Volunteer {
+  id: string;
+  org: string;
+  role: Rich;
+  location: string;
+  start: string;
+  end: string | null;
+  bullets: Rich[];
+}
+
+/** One cell in the proof row. */
+export interface ProofStat {
+  id: string;
+  value: string;
+  label: Rich;
 }
 
 export interface Certification {
@@ -164,5 +203,7 @@ export function collectTodos(value: unknown, path = "content"): string[] {
 /** True when a Rich value contains any unfilled gap. */
 export function hasTodo(value: Rich): boolean {
   if (typeof value === "string") return false;
-  return value.some((seg) => typeof seg !== "string");
+  return value.some(
+    (seg) => typeof seg === "object" && seg !== null && "todo" in seg,
+  );
 }
