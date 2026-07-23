@@ -67,7 +67,7 @@
 | `Bullet.tsx` | List item with cyan square marker. | no |
 | `SectionShell.tsx` | `<section>` + `aria-labelledby` + eyebrow + heading. | no |
 | `RichText.tsx` | Renders `Rich` values incl. todo markers. **Restyled.** | no |
-| `Reveal.tsx` | `whileInView` fade + lift. **Rewritten.** | yes |
+| `Reveal.tsx` | `whileInView` fade + lift. **Deleted in Task 3, recreated in Task 5.** | yes |
 | `Marquee.tsx` | Ticker track, 42s linear loop, pauses on hover. **New.** | yes |
 | `Band.tsx`, `Hud.tsx`, `SectionHead.tsx`, `Tags.tsx`, `Mark.tsx` | **Deleted.** | |
 
@@ -1001,7 +1001,10 @@ After this task the site builds and renders a bare, unstyled-but-tokenised page.
 **Files:**
 - Delete: `reference/index.html`, `lib/motion.ts`, `app/_fonts/Archivo-Black.woff`, `components/Band.tsx`, `components/Hud.tsx`, `components/SectionHead.tsx`, `components/Tags.tsx`, `components/Mark.tsx`, all of `components/sections/`
 - Rewrite: `app/globals.css`
-- Modify: `app/layout.tsx`, `app/page.tsx`, `tailwind.config.ts`
+- Modify: `app/layout.tsx`, `app/page.tsx`, `tailwind.config.ts`, `app/opengraph-image.tsx`
+
+The OG image is rewritten here rather than in Task 10 because it loads the
+Archivo font this task deletes.
 
 **Interfaces:**
 - Consumes: `content/` from Task 2.
@@ -1011,10 +1014,10 @@ After this task the site builds and renders a bare, unstyled-but-tokenised page.
 
 ```bash
 git rm -r reference lib/motion.ts app/_fonts components/sections
-git rm components/Band.tsx components/Hud.tsx components/SectionHead.tsx components/Tags.tsx components/Mark.tsx
+git rm components/Band.tsx components/Hud.tsx components/SectionHead.tsx components/Tags.tsx components/Mark.tsx components/Reveal.tsx
 ```
 
-`components/RichText.tsx` and `components/Reveal.tsx` are kept — both are rewritten in Task 5.
+`components/RichText.tsx` is kept and rewritten in Task 5. `components/Reveal.tsx` is deleted here rather than kept, because it imports `OUT` from the `lib/motion.ts` this step removes; Task 5 creates it fresh.
 
 - [ ] **Step 2: Rewrite `app/globals.css`**
 
@@ -1630,8 +1633,8 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 ## Task 5: Content and motion primitives
 
 **Files:**
-- Create: `components/SpecTable.tsx`, `components/Marquee.tsx`
-- Rewrite: `components/RichText.tsx`, `components/Reveal.tsx`
+- Create: `components/SpecTable.tsx`, `components/Marquee.tsx`, `components/Reveal.tsx`
+- Rewrite: `components/RichText.tsx`
 
 **Interfaces:**
 - Consumes: `Rich` and `Segment` from `@/content`; `motion` and `useReducedMotion` from `motion/react`.
@@ -1858,7 +1861,7 @@ Append inside `@layer components`:
   }
 ```
 
-- [ ] **Step 7: Rewrite `components/Reveal.tsx`**
+- [ ] **Step 7: Create `components/Reveal.tsx`**
 
 ```tsx
 "use client";
@@ -3100,60 +3103,11 @@ export default function Page() {
 }
 ```
 
-- [ ] **Step 2: Rewrite `app/opengraph-image.tsx`**
+- [ ] **Step 2: Confirm the OG image is already rewritten**
 
-```tsx
-import { ImageResponse } from "next/og";
-import { profile, seo } from "@/content";
-
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-export const alt = seo.title;
-
-export default function OpengraphImage() {
-  // Copy never appears literally in a .tsx — the name is split from content.
-  const [firstName, ...restOfName] = profile.name.split(" ");
-  const lastName = restOfName.join(" ");
-
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#fff",
-          color: "#0a0a0a",
-          padding: 72,
-          border: "16px solid #0a0a0a",
-        }}
-      >
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 4, textTransform: "uppercase" }}>
-          {profile.role} · {profile.location}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 132, fontWeight: 800, letterSpacing: -4, textTransform: "uppercase", lineHeight: 1 }}>
-            {firstName}
-          </div>
-          <div style={{ display: "flex", marginTop: 8 }}>
-            <div style={{ display: "flex", background: "#00b8d4", padding: "0 16px", fontSize: 132, fontWeight: 800, letterSpacing: -4, textTransform: "uppercase", lineHeight: 1 }}>
-              {lastName}
-            </div>
-          </div>
-        </div>
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 2 }}>
-          {seo.url.replace("https://", "")}
-        </div>
-      </div>
-    ),
-    size,
-  );
-}
-```
-
-Note: `next/og` requires an explicit `display` on every element with children. The name is split from `profile.name` so the surname can carry the cyan slab without a copy string appearing in the `.tsx`.
+`app/opengraph-image.tsx` was rewritten in Task 3, because it loaded the
+`Archivo-Black.woff` that Task 3 deletes and would otherwise have failed the
+build for seven tasks. No change is needed here — verify it in the next step.
 
 - [ ] **Step 3: Verify the OG image**
 
