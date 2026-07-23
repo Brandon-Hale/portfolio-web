@@ -5,7 +5,7 @@ export const roles: Role[] = [
     id: "mockingbird",
     org: "Mockingbird",
     mark: { initials: "MB" },
-    title: "Technical Co-Founder",
+    title: "Technical Co-founder",
     start: "2026-03",
     end: null,
     location: "Perth, WA",

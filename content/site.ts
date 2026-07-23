@@ -41,9 +41,9 @@ export const heroCopy: {
   specHeading: "Engineer spec",
   spec: [
     { key: "Based", value: "Perth, WA" },
-    { key: "Role", value: "Associate Software Engineer" },
+    { key: "Role", value: "Engineer · Technical Co-founder" },
     { key: "Focus", value: "Full-stack · Cloud · AI" },
-    { key: "Stack", value: "C# · React · TypeScript · Azure" },
+    { key: "Stack", value: "C# · React · Azure" },
   ],
 };
 
