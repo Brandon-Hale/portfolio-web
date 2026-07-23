@@ -1,20 +1,30 @@
-import { Fragment } from "react";
-import type { Rich, Segment } from "@/content/types";
+import type { Rich, Segment } from "@/content";
 
-function renderSegment(segment: Segment, key: number) {
-  if (typeof segment === "string") return <Fragment key={key}>{segment}</Fragment>;
-  if ("strong" in segment) return <strong key={key}>{segment.strong}</strong>;
-  if ("accent" in segment) return <em key={key}>{segment.accent}</em>;
+function renderSegment(segment: Segment, index: number) {
+  if (typeof segment === "string") return segment;
+  if ("strong" in segment) {
+    return (
+      <strong key={index} className="rich-strong">
+        {segment.strong}
+      </strong>
+    );
+  }
+  if ("accent" in segment) {
+    return (
+      <em key={index} className="rich-accent">
+        {segment.accent}
+      </em>
+    );
+  }
   return (
-    <span key={key} className="todo">
+    <mark key={index} className="rich-todo" data-todo="">
       {segment.todo}
-    </span>
+    </mark>
   );
 }
 
-/** Renders a Rich content value: finished text plus any emphasis, accent or
- *  unfilled-placeholder runs. Kept free of copy — the strings come from content/. */
+/** Renders a Rich value. Unfilled todo gaps render as a visible marker. */
 export function RichText({ value }: { value: Rich }) {
   if (typeof value === "string") return <>{value}</>;
-  return <>{value.map((segment, i) => renderSegment(segment, i))}</>;
+  return <>{value.map(renderSegment)}</>;
 }

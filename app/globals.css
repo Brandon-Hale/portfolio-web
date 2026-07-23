@@ -329,4 +329,107 @@
     background: var(--color-cyan);
     border: 1px solid var(--color-ink);
   }
+
+  .rich-strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  /* Cyan never carries small text, so accent runs are underlined in cyan
+     rather than coloured with it. */
+  .rich-accent {
+    font-style: normal;
+    text-decoration: underline;
+    text-decoration-color: var(--color-cyan);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+  }
+
+  .rich-todo {
+    background: var(--color-cyan-pale);
+    border-bottom: 2px solid var(--color-cyan);
+    color: var(--color-ink);
+    padding-inline: 0.2em;
+  }
+
+  .spec__heading {
+    background: var(--color-cyan);
+    border-bottom: var(--border-w) solid var(--color-ink);
+    padding: var(--space-2) var(--space-3);
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .spec__rows { margin: 0; }
+
+  .spec__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-paper-2);
+  }
+
+  .spec__row:last-child { border-bottom: 0; }
+
+  .spec__key {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+    flex: none;
+  }
+
+  .spec__value {
+    font-size: 0.75rem;
+    margin: 0;
+    text-align: right;
+  }
+
+  .marquee {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-block: var(--border-w) solid var(--color-ink);
+    overflow: hidden;
+    padding-block: var(--space-3);
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 42s linear infinite;
+  }
+
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+
+  .marquee__track--static { animation: none; }
+
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .marquee__dot {
+    color: var(--color-cyan);
+    font-size: 0.5rem;
+    margin-inline: var(--space-6);
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; }
+  }
 }
