@@ -1642,7 +1642,7 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
   - `<SpecTable heading: string; rows: { key: string; value: string }[] />`
   - `<Marquee items: string[] />`
   - `<RichText value: Rich />`
-  - `<Reveal delay?: number; as?: "div" | "li"; className?: string>`
+  - `<Reveal index?: number; as?: "div" | "li"; className?: string>` — `index` is the position in a staggered group, multiplied by 70ms
 
 - [ ] **Step 1: Rewrite `components/RichText.tsx`**
 

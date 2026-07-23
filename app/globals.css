@@ -90,6 +90,19 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+
+    /**
+     * Reveal calls useReducedMotion(), which returns null during SSR and on the
+     * first client render, so Motion bakes its initial opacity:0 into the served
+     * HTML before the hook can resolve. Without this rule a reduced-motion
+     * reader sees nothing until hydration completes — and nothing at all if
+     * Motion fails to load. The <noscript> block in layout.tsx covers the
+     * JS-disabled case; this covers reduced motion with JS enabled.
+     */
+    [data-animate] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 }
 
