@@ -27,7 +27,7 @@ export const skills: SkillGroup[] = [
       "CI/CD pipelines",
       "Docker",
       "SQL Server",
-      "Power BI",
+      "PostgreSQL",
     ],
   },
   {
