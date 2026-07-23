@@ -5,7 +5,6 @@ import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Nav } from "@/components/sections/Nav";
 import { Projects } from "@/components/sections/Projects";
-import { Proof } from "@/components/sections/Proof";
 import { Skills } from "@/components/sections/Skills";
 import { Ticker } from "@/components/sections/Ticker";
 import { Volunteer } from "@/components/sections/Volunteer";
@@ -21,7 +20,6 @@ export default function Page() {
       <main id="main">
         <Hero />
         <Ticker />
-        <Proof />
         <Experience />
         <Projects />
         <Skills />

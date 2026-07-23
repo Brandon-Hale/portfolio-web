@@ -1,5 +1,6 @@
 import { accent, type Project } from "./types";
 
+/** Newest first, by start date. */
 export const projects: Project[] = [
   {
     id: "prediction-market-bot",
@@ -27,23 +28,17 @@ export const projects: Project[] = [
     tags: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
   },
   {
-    id: "ai-survey-insights",
-    name: ["AI Survey ", accent("Insights")],
-    mark: { initials: "AI" },
-    role: "Australian Institute of Management WA",
-    start: "2024-02",
-    end: "2024-07",
-    kind: "Enterprise platform",
+    id: "twenty-questions",
+    name: ["20 ", accent("Questions")],
+    mark: { initials: "20" },
+    role: "Creator · side project",
+    start: "2026-02",
+    end: "2026-02",
+    kind: "Side project",
     blurb:
-      "An adaptive survey platform generating personalised learning recommendations using Azure OpenAI and organisational knowledge search. Retrieval-augmented generation workflows dynamically refine user responses to produce tailored reports for participants.",
-    tags: [
-      "C#",
-      "ASP.NET Core",
-      "Azure OpenAI",
-      "Azure AI Search",
-      "SQL Server",
-      "TypeScript",
-    ],
+      "The parlour game with Claude as the questioner. You think of something, the model narrows it down across easy, medium and hard modes, and the guesses get uncomfortably good.",
+    tags: ["Next.js", "React", "Tailwind CSS", "Claude API"],
+    href: "https://20qs.brandonhaledev.com/",
   },
   {
     id: "oscar",
@@ -70,29 +65,22 @@ export const projects: Project[] = [
     tags: ["Python", "Java", "Machine learning", "Computer vision"],
   },
   {
-    id: "how-does-it-work",
-    name: "How Does It Work",
-    mark: { initials: "HW" },
-    role: "Creator · open-source",
-    start: "2026-01",
-    end: null,
-    kind: "Open source",
+    id: "ai-survey-insights",
+    name: ["AI Survey ", accent("Insights")],
+    mark: { initials: "AI" },
+    role: "Australian Institute of Management WA",
+    start: "2024-02",
+    end: "2024-07",
+    kind: "Enterprise platform",
     blurb:
-      "A learning platform that pulls internet and programming concepts apart and explains them visually, one interactive piece at a time. Early days and still growing.",
-    tags: ["Next.js", "TypeScript", "React"],
-    href: "https://howdoesitwork.vercel.app/",
-  },
-  {
-    id: "twenty-questions",
-    name: ["20 ", accent("Questions")],
-    mark: { initials: "20" },
-    role: "Creator · side project",
-    start: "2026-02",
-    end: "2026-02",
-    kind: "Side project",
-    blurb:
-      "The parlour game with Claude as the questioner. You think of something, the model narrows it down across easy, medium and hard modes, and the guesses get uncomfortably good.",
-    tags: ["Next.js", "React", "Tailwind CSS", "Claude API"],
-    href: "https://20qs.brandonhaledev.com/",
+      "An adaptive survey platform generating personalised learning recommendations using Azure OpenAI and organisational knowledge search. Retrieval-augmented generation workflows dynamically refine user responses to produce tailored reports for participants.",
+    tags: [
+      "C#",
+      "ASP.NET Core",
+      "Azure OpenAI",
+      "Azure AI Search",
+      "SQL Server",
+      "TypeScript",
+    ],
   },
 ];

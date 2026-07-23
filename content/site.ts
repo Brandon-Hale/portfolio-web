@@ -20,6 +20,8 @@ export const seo = {
   description:
     "Brandon Hale is a software engineer in Perth, Western Australia. Associate Software Engineer at RAC and technical co-founder of Mockingbird.",
   jobTitle: "Software Engineer",
+  /** X handle, for the Twitter card byline. */
+  handle: "@Brandon__Hale",
   worksFor: ["RAC", "Mockingbird"],
   alumniOf: "Curtin University",
   address: { locality: "Perth", region: "WA", country: "AU" },
@@ -43,7 +45,7 @@ export const heroCopy: {
     { key: "Based", value: "Perth, WA" },
     { key: "Role", value: "Engineer · Technical Co-founder" },
     { key: "Focus", value: "Full-stack · Cloud · AI" },
-    { key: "Stack", value: "C# · React · Azure" },
+    { key: "Stack", value: "C# · React · Azure · AI" },
   ],
 };
 

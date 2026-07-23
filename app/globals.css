@@ -496,6 +496,11 @@
 
   @media (min-width: 900px) {
     .hero__inner { grid-template-columns: 1fr 320px; gap: var(--space-9); }
+
+    /* Drop the spec past the eyebrow so its top edge meets the headline. */
+    .hero__inner > .spec {
+      margin-top: calc(0.75rem * 1.3 + var(--space-4));
+    }
   }
 
   .hero__headline { margin-top: var(--space-4); }

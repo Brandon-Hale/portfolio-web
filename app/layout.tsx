@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { profile, seo } from "@/content";
 import "./globals.css";
@@ -37,11 +37,17 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: seo.title,
     description: seo.description,
+    creator: seo.handle,
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+/** Paper, so mobile browser chrome matches the page ground. */
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 const personJsonLd = {

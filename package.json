@@ -4,7 +4,7 @@
   "private": true,
   "description": "Personal portfolio and CV site for Brandon Hale.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
