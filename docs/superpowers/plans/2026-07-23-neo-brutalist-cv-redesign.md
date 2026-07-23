@@ -3111,6 +3111,10 @@ export const contentType = "image/png";
 export const alt = seo.title;
 
 export default function OpengraphImage() {
+  // Copy never appears literally in a .tsx — the name is split from content.
+  const [firstName, ...restOfName] = profile.name.split(" ");
+  const lastName = restOfName.join(" ");
+
   return new ImageResponse(
     (
       <div
@@ -3131,11 +3135,11 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 132, fontWeight: 800, letterSpacing: -4, textTransform: "uppercase", lineHeight: 1 }}>
-            Brandon
+            {firstName}
           </div>
           <div style={{ display: "flex", marginTop: 8 }}>
             <div style={{ display: "flex", background: "#00b8d4", padding: "0 16px", fontSize: 132, fontWeight: 800, letterSpacing: -4, textTransform: "uppercase", lineHeight: 1 }}>
-              Hale
+              {lastName}
             </div>
           </div>
         </div>
@@ -3149,7 +3153,7 @@ export default function OpengraphImage() {
 }
 ```
 
-Note: `next/og` requires an explicit `display` on every element with children. The name is split so "Hale" can carry the cyan slab.
+Note: `next/og` requires an explicit `display` on every element with children. The name is split from `profile.name` so the surname can carry the cyan slab without a copy string appearing in the `.tsx`.
 
 - [ ] **Step 3: Verify the OG image**
 
