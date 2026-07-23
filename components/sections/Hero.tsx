@@ -13,7 +13,7 @@ export function Hero() {
   const lastIndex = lines.length - 1;
 
   return (
-    <section className="section hero" aria-labelledby="hero-heading">
+    <section id="hero" className="section hero" aria-labelledby="hero-heading">
       <div className="shell hero__inner">
         <div className="hero__copy">
           <Eyebrow>{heroCopy.eyebrow}</Eyebrow>
