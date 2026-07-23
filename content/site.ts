@@ -16,7 +16,7 @@ export const nav: NavItem[] = [
 
 export const seo = {
   url: "https://brandonhaledev.com",
-  title: "Brandon Hale | Software Engineer, Perth",
+  title: "Brandon Hale | Software Engineer",
   description:
     "Brandon Hale is a software engineer in Perth, Western Australia. Associate Software Engineer at RAC and technical co-founder of Mockingbird.",
   jobTitle: "Software Engineer",
