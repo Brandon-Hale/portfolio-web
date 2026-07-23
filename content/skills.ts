@@ -1,33 +1,53 @@
-import { todo, type SkillGroup } from "./types";
+import type { SkillGroup } from "./types";
 
 export const skills: SkillGroup[] = [
   {
-    label: "Languages",
-    items: ["TypeScript / JavaScript", "Python", "SQL", [todo("[C# / Java?]")]],
-  },
-  {
-    label: "Frontend",
-    items: ["React", "Next.js", "HTML & CSS", "Motion"],
-  },
-  {
-    label: "Backend & data",
-    items: ["Node.js", "PostgreSQL", "Prisma", "Supabase", "REST APIs"],
-  },
-  {
-    label: "Cloud & DevOps",
-    items: ["AWS", "Azure", "GitHub Actions", "Vercel"],
-  },
-  {
-    label: "Testing",
+    label: "Languages & frameworks",
     items: [
-      "Playwright",
-      "End-to-end automation",
-      "Unit & integration",
-      "CI test pipelines",
+      "C#",
+      ".NET",
+      "React",
+      "TypeScript / JavaScript",
+      "Python",
+      "SQL",
+      "Next.js",
+      "GraphQL",
+      "Java",
+      "EF Core",
     ],
   },
   {
-    label: "Ways of working",
-    items: ["Agile delivery", "Code review", "Technical writing", "Stakeholder comms"],
+    label: "Cloud & development tools",
+    items: [
+      "Azure",
+      "AWS",
+      "Infrastructure as Code",
+      "Git",
+      "Azure DevOps",
+      "CI/CD pipelines",
+      "Docker",
+      "SQL Server",
+    ],
+  },
+  {
+    label: "AI & automation",
+    items: [
+      "Generative AI",
+      "Agentic AI workflows",
+      "Browser automation",
+      "Playwright",
+      "Retrieval-augmented generation",
+    ],
+  },
+  {
+    label: "Development practices",
+    items: [
+      "RESTful APIs",
+      "API design",
+      "Code review",
+      "Database optimisation",
+      "Agile / Scrum",
+      "Test-driven development",
+    ],
   },
 ];

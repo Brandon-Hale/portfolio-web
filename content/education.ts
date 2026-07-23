@@ -1,46 +1,47 @@
-import { todo, type Certification, type Education } from "./types";
+import type { Certification, Education } from "./types";
 
 export const education: Education = {
-  org: "Curtin",
+  org: "Curtin University",
   mark: { initials: "CU" },
-  award: [
-    "Bachelor of Computing, Software Engineering",
-    todo(" [confirm award name]"),
-    " · ",
-    todo("[start]"),
-    " — Nov 2025",
-  ],
+  award: "Bachelor of Computing, Software Engineering",
+  start: "2022-02",
+  end: "2025-11",
   location: "Perth, WA",
-  highlights: [
-    [todo("[Capstone or final-year project: one line on what you built and what it did.]")],
-    [todo("[Any award, prize, GPA or leadership role worth naming. Delete if there is nothing.]")],
+  concentrations: [
+    "Distributed Systems",
+    "Cloud Computing",
+    "Artificial Intelligence",
   ],
-  tags: ["Software engineering", "Algorithms", "Databases", [todo("key units")]],
+  cwa: "78%",
+  coursework: [
+    "Cloud Computing",
+    "Data Structures & Algorithms",
+    "Distributed Computing",
+    "Design & Analysis of Algorithms",
+    "Object-Oriented Programming",
+    "Software Architecture & Extensible Design",
+    "Statistics",
+    "Database Systems",
+    "Mobile Application Development",
+    "Software Testing",
+  ],
+  highlights: [
+    "Committee member of the Computer Science Students Association (ComSSA).",
+  ],
+  tags: ["Distributed systems", "Cloud computing", "Artificial intelligence"],
 };
 
 export const certifications: Certification[] = [
   {
-    name: "Certified Cloud Practitioner",
+    name: "AWS Certified: Cloud Practitioner",
     issuer: "Amazon Web Services",
     mark: { initials: "AWS" },
-    year: [todo(" · [year]")],
-    verifyUrl: "#",
-    verifyLabel: "Credly ↗",
-    verifyTodo: true,
+    year: "Nov 2025",
   },
   {
-    name: "Azure Fundamentals (AZ-900)",
+    name: "Microsoft Certified: Azure Fundamentals",
     issuer: "Microsoft",
     mark: { initials: "AZ" },
-    year: [todo(" · [year]")],
-    verifyUrl: "#",
-    verifyLabel: "Verify ↗",
-    verifyTodo: true,
-  },
-  {
-    name: "Curtin Ignition",
-    issuer: "Scholarship recipient · 2026",
-    mark: { initials: "CI" },
-    verifyLabel: "Accelerator",
+    year: "Oct 2025",
   },
 ];
