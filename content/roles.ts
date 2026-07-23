@@ -15,6 +15,7 @@ export const roles: Role[] = [
       "Engineered persona-based test agents that authenticate using securely handled credentials, enabling realistic testing of logged-in user flows across web applications.",
       "Developed AI-driven quality analysis that evaluates usability, accessibility, performance and user experience, generating prioritised recommendations for development teams.",
       "Took Mockingbird from concept to live MVP at mockingbirdai.com.au, iterating product direction based on real user feedback.",
+      "Accepted into LaunchLAB AI Accelerator, receiving mentorship and support to refine product-market fit and scale the business.",
     ],
     tags: [
       "Next.js",

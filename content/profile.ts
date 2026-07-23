@@ -9,7 +9,7 @@ export const profile: Profile = {
   lede: [
     "Associate Software Engineer at ",
     strong("RAC"),
-    ", building myRAC — the app West Australians open when their car will not start. Technical co-founder of ",
+    ", building myRAC, the app West Australians open when their car will not start. Technical co-founder of ",
     strong("Mockingbird"),
     ", an AI platform that turns plain-English instructions into persona-driven end-to-end tests.",
   ],
@@ -22,7 +22,7 @@ export const profile: Profile = {
   ],
   signoff: "— Brandon",
   photoAlt: "Brandon Hale",
-  email: "b_hale@outlook.com.au",
+  email: "b_halebiz@outlook.com",
   github: "https://github.com/Brandon-Hale",
   linkedin: "https://www.linkedin.com/in/brandon-hale-",
 };
