@@ -2863,12 +2863,13 @@ export function About() {
 ```tsx
 "use client";
 
-import { contact, profile, sections } from "@/content";
+import { contact, profile, sections, type ContactLinkKey } from "@/content";
 import { Button } from "../Button";
 import { RichText } from "../RichText";
 import { SectionShell } from "../SectionShell";
 
-const HREFS: Record<string, string> = {
+/** Keyed by ContactLinkKey so a new link key fails at compile time, not silently at runtime. */
+const HREFS: Record<ContactLinkKey, string> = {
   email: `mailto:${profile.email}`,
   github: profile.github,
   linkedin: profile.linkedin,
