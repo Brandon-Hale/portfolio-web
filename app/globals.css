@@ -753,6 +753,9 @@
   .cert__issuer { margin: var(--space-2) 0 0; font-size: 0.75rem; color: var(--color-ink-3); }
   .cert__year { margin: var(--space-1) 0 0; font-size: 0.75rem; color: var(--color-ink-3); }
 
+  .prog__blurb { margin: var(--space-3) 0 0; color: var(--color-ink-2); }
+  .prog__tags { margin-top: var(--space-3); }
+
   .cert__verify {
     display: inline-block;
     margin-top: var(--space-3);

@@ -1,5 +1,6 @@
 import { projects, sections, ui } from "@/content";
 import { formatRange } from "@/lib/dates";
+import { targetProps } from "@/lib/links";
 import { Panel } from "../Panel";
 import { Reveal } from "../Reveal";
 import { RichText } from "../RichText";
@@ -37,7 +38,11 @@ export function Projects() {
                 ))}
               </ul>
               {project.href !== undefined && (
-                <a className="project__link mono" href={project.href}>
+                <a
+                  className="project__link mono"
+                  href={project.href}
+                  {...targetProps(project.href)}
+                >
                   {ui.visit}
                 </a>
               )}

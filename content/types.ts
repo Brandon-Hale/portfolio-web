@@ -122,6 +122,21 @@ export interface ProofStat {
   label: Rich;
 }
 
+/** A short course, accelerator or program sat alongside the degree. */
+export interface Program {
+  id: string;
+  name: string;
+  org: string;
+  mark: Mark;
+  /** "2026-07" */
+  start: string;
+  /** null means ongoing. Equal to start for a single-month program. */
+  end: string | null;
+  blurb: Rich;
+  tags: Rich[];
+  href?: string;
+}
+
 export interface Certification {
   name: string;
   issuer: string;
@@ -155,4 +170,5 @@ export interface Profile {
   email: string;
   github: string;
   linkedin: string;
+  x: string;
 }

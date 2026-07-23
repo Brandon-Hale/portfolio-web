@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { targetProps } from "@/lib/links";
 
 interface ButtonProps {
   children: ReactNode;
@@ -23,7 +24,7 @@ export function Button({
   const classes = `btn btn--${variant} ${className}`.trim();
   if (href !== undefined) {
     return (
-      <a className={classes} href={href}>
+      <a className={classes} href={href} {...targetProps(href)}>
         {children}
       </a>
     );

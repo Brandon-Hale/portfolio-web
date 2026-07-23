@@ -1,4 +1,4 @@
-import type { Certification, Education } from "./types";
+import { strong, type Certification, type Education, type Program } from "./types";
 
 export const education: Education = {
   org: "Curtin University",
@@ -30,6 +30,36 @@ export const education: Education = {
   ],
   tags: ["Distributed systems", "Cloud computing", "Artificial intelligence"],
 };
+
+export const programs: Program[] = [
+  {
+    id: "launchlab-ai",
+    name: "LaunchLAB AI",
+    org: "Bloom · WADSIH · Microsoft · Curtin",
+    mark: { initials: "LL" },
+    start: "2026-07",
+    end: "2026-10",
+    blurb: [
+      "Western Australia's only AI startup incubator. Ten weeks of taking one AI product from idea to something real, with mentoring from Microsoft, Atlassian, VGW and the WA Data Science Innovation Hub, and a cohort of fifteen technical founders doing the same. Accepted for ",
+      strong("Mockingbird"),
+      ".",
+    ],
+    tags: ["AI products", "Startup accelerator", "Mentoring"],
+    href: "https://www.bloom.org.au/program/launchlab",
+  },
+  {
+    id: "curtin-ignition",
+    name: "Curtin Ignition",
+    org: "Curtin University",
+    mark: { initials: "CI" },
+    start: "2026-08",
+    end: "2026-08",
+    blurb:
+      "Fifteen years of turning ideas into ventures, and more than 900 founders through it. One intensive week of building out a business model, testing it against people who have done it before, and pitching the result to a panel of founders and investors.",
+    tags: ["Venture building", "Business modelling", "Pitching"],
+    href: "https://www.curtin.edu.au/study/professional-development/executive-education/ignition/",
+  },
+];
 
 export const certifications: Certification[] = [
   {

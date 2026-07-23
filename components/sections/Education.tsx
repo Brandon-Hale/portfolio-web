@@ -1,5 +1,6 @@
-import { certifications, education, sections, ui } from "@/content";
+import { certifications, education, programs, sections, ui } from "@/content";
 import { formatRange } from "@/lib/dates";
+import { targetProps } from "@/lib/links";
 import { Bullet } from "../Bullet";
 import { Panel } from "../Panel";
 import { Reveal } from "../Reveal";
@@ -66,6 +67,40 @@ export function Education() {
         </Panel>
       </Reveal>
 
+      <h3 className="text-h4 certs__heading">{ui.programsHeading}</h3>
+      <ul className="certs">
+        {programs.map((program, index) => (
+          <Reveal key={program.id} as="li" index={index}>
+            <Panel className="cert prog">
+              <p className="cert__name text-h4">{program.name}</p>
+              <p className="cert__issuer mono">{program.org}</p>
+              <p className="cert__year mono">
+                {formatRange(program.start, program.end)}
+              </p>
+              <p className="prog__blurb text-body-s">
+                <RichText value={program.blurb} />
+              </p>
+              <ul className="tag-list prog__tags">
+                {program.tags.map((tag, tagIndex) => (
+                  <Tag key={tagIndex}>
+                    <RichText value={tag} />
+                  </Tag>
+                ))}
+              </ul>
+              {program.href !== undefined && (
+                <a
+                  className="cert__verify mono"
+                  href={program.href}
+                  {...targetProps(program.href)}
+                >
+                  {ui.visit}
+                </a>
+              )}
+            </Panel>
+          </Reveal>
+        ))}
+      </ul>
+
       <h3 className="text-h4 certs__heading">{ui.certsHeading}</h3>
       <ul className="certs">
         {certifications.map((cert, index) => (
@@ -79,7 +114,11 @@ export function Education() {
                 </p>
               )}
               {cert.verifyUrl !== undefined && (
-                <a className="cert__verify mono" href={cert.verifyUrl}>
+                <a
+                  className="cert__verify mono"
+                  href={cert.verifyUrl}
+                  {...targetProps(cert.verifyUrl)}
+                >
                   {cert.verifyLabel ?? ui.verifyFallback}
                 </a>
               )}

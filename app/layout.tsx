@@ -58,7 +58,7 @@ const personJsonLd = {
     addressCountry: seo.address.country,
   },
   email: `mailto:${profile.email}`,
-  sameAs: [profile.github, profile.linkedin],
+  sameAs: [profile.github, profile.linkedin, profile.x],
 };
 
 export default function RootLayout({

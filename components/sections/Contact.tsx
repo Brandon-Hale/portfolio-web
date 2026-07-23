@@ -1,4 +1,5 @@
 import { contact, profile, sections, type ContactLinkKey } from "@/content";
+import { targetProps } from "@/lib/links";
 import { Button } from "../Button";
 import { Icon } from "../Icon";
 import { RichText } from "../RichText";
@@ -9,6 +10,7 @@ const HREFS: Record<ContactLinkKey, string> = {
   email: `mailto:${profile.email}`,
   github: profile.github,
   linkedin: profile.linkedin,
+  x: profile.x,
 };
 
 export function Contact() {
@@ -33,7 +35,11 @@ export function Contact() {
         <ul className="contact__links">
           {contact.links.map((link) => (
             <li key={link.key}>
-              <a className="contact__link mono" href={HREFS[link.key]}>
+              <a
+                className="contact__link mono"
+                href={HREFS[link.key]}
+                {...targetProps(HREFS[link.key])}
+              >
                 <Icon name={link.key} className="contact__icon" />
                 <span className="contact__label">{link.label}</span>
               </a>

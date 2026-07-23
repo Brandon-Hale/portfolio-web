@@ -50,6 +50,7 @@ export const heroCopy: {
 export const ui = {
   visit: "Visit →",
   certsHeading: "Certifications",
+  programsHeading: "Programs",
   verifyFallback: "Verify",
   ownVenture: "Own venture",
   contactCta: "Contact me",
@@ -76,7 +77,7 @@ export const sections: Record<string, SectionMeta> = {
   contact: { eyebrow: "Get in touch", heading: "Contact" },
 };
 
-export type ContactLinkKey = "email" | "github" | "linkedin";
+export type ContactLinkKey = "email" | "github" | "linkedin" | "x";
 
 /** Keys that render with a mark beside the label. */
 export type ProfileLinkKey = Exclude<ContactLinkKey, "email">;
@@ -101,11 +102,12 @@ export const contact: {
   colophon: string[];
 } = {
   headlineLines: ["Let's build", "something."],
-  lede: "Happy to talk about engineering roles, testing, or whatever you are trying to get shipped. Email is fastest.",
+  lede: "Whether you are hiring, building something, or just want to compare notes on AI and testing, I would like to hear about it. Email reaches me fastest.",
   action: { key: "email", label: "Contact me" },
   links: [
     { key: "github", label: "GitHub" },
     { key: "linkedin", label: "LinkedIn" },
+    { key: "x", label: "Twitter" },
   ],
-  colophon: ["Perth, Western Australia", "Inter & JetBrains Mono"],
+  colophon: ["Perth, Western Australia"],
 };

@@ -2,6 +2,22 @@
 
 Personal portfolio and CV site for Brandon Hale. Software engineer, Perth WA.
 
+## The app
+
+A single-page Next.js app, statically exported. One route renders every section
+in order: hero, proof, experience, projects, skills, education, volunteering,
+about, contact. There are no other pages and no server runtime.
+
+- `app/` — layout, the page, metadata, structured data, and `globals.css`.
+- `components/` — presentational pieces. `components/sections/` holds one
+  component per section of the page.
+- `content/` — every word on the site, as typed objects. The types in
+  `content/types.ts` define the content model; each other file is one slice of
+  it. Copy changes belong here, not in JSX.
+
+Adding a section means a content file, a section component, and an entry in
+`content/site.ts` (`sections` for the heading, `nav` if it needs a nav link).
+
 ## Source of truth
 
 The design is a neo-brutalist system: paper ground, ink borders, hard offset
@@ -33,8 +49,11 @@ If a value is not in `globals.css`, ask before inventing it.
 - **There is no CV artefact.** No download, no print stylesheet, no PDF. The
   page itself is the CV, and contact is the only call to action.
 - **Brandon's mobile number appears nowhere** — not on screen, not in metadata.
-  Email, GitHub and LinkedIn only.
+  Email and the profile links in `content/site.ts` only.
 - **Keyboard focus is always visible.** 3px cyan outline, 3px offset.
+- **Links that leave the site open in a new tab.** Any anchor whose href can be
+  external spreads `targetProps(href)` from `lib/links.ts`; in-page anchors and
+  `mailto:` stay in the tab.
 - **Australian English** in all copy.
 
 ## Anti-goals
@@ -72,10 +91,16 @@ The design's conviction is the point. Restraint in motion, not in form.
 | `npm run lint` | ESLint |
 | `npm run build` | Static export to `out/` |
 
-## Outstanding content
+## Content
 
-`profile.about` is still an unfilled placeholder — a `todo()` segment, rendered
-as a visible marker on the page. It is Brandon's to write and must not be
-auto-generated from the resume summary; that is positioning copy and reads like
-a cover letter. Nothing fails the build over it, so check the page before
-deploying.
+Everything on the page is Brandon's own claim about his own work, so treat it
+as his to write:
+
+- Do not invent skills, tools, employers, metrics or dates. If a fact is not
+  already in `content/`, ask for it.
+- Do not generate first-person voice copy — the about paragraphs, the lede,
+  the tagline — from resume material. That reads like a cover letter. Draft
+  only from what Brandon actually says, and offer it back for a rewrite.
+- Unfinished copy is modelled as a `todo()` segment and renders as a visible
+  marker on the page. Nothing fails the build over it, so check the page
+  before deploying.

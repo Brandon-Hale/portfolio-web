@@ -1,4 +1,4 @@
-import { strong, todo, type Profile } from "./types";
+import { strong, type Profile } from "./types";
 
 export const profile: Profile = {
   name: "Brandon Hale",
@@ -15,9 +15,12 @@ export const profile: Profile = {
   ],
   about: [
     [
-      todo(
-        "[Two or three sentences on what got you into this, in your own voice. What you were doing before Curtin, what made you pick software, what you are still curious about. Not the resume summary — that is positioning copy and reads like a cover letter. This is the paragraph people remember.]",
-      ),
+      "I have always been around computers. Long before it was a career, I was the one pulling things apart to see how they worked and putting them back together slightly differently. That has not changed. I still get the same pull from ",
+      strong("picking up something new and making it work"),
+      ".",
+    ],
+    [
+      "Away from the keyboard it is mostly gaming, and the same instinct shows up there: learn the system, find its edges, get good at it. The rest of my energy goes into being a better version of myself than I was last year.",
     ],
   ],
   signoff: "— Brandon",
@@ -25,4 +28,5 @@ export const profile: Profile = {
   email: "b_halebiz@outlook.com",
   github: "https://github.com/Brandon-Hale",
   linkedin: "https://www.linkedin.com/in/brandon-hale-",
+  x: "https://x.com/Brandon__Hale",
 };
