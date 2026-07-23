@@ -603,4 +603,96 @@
   }
 
   .role__tags { margin-top: var(--space-5); }
+
+  .project-grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 900px) {
+    .project-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .project {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .project__head {
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-4);
+    border-bottom: var(--border-w) solid var(--color-ink);
+  }
+
+  .project__name { margin: 0; }
+
+  .project__role {
+    margin: var(--space-2) 0 0;
+    font-size: 0.75rem;
+    color: var(--color-ink-3);
+  }
+
+  .project__meta {
+    margin: var(--space-1) 0 0;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  .project__blurb { color: var(--color-ink-2); margin: 0; }
+  .project__tags { margin-top: var(--space-4); }
+
+  .project__link {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--color-cyan);
+    align-self: flex-start;
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: var(--border-w) solid var(--color-ink);
+    border-left: var(--border-w) solid var(--color-ink);
+  }
+
+  @media (min-width: 700px) {
+    .skill-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1100px) {
+    .skill-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .skill-cell {
+    padding: var(--space-5) var(--space-4);
+    border-right: var(--border-w) solid var(--color-ink);
+    border-bottom: var(--border-w) solid var(--color-ink);
+  }
+
+  .skill-cell__label {
+    margin: 0 0 var(--space-4);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--color-cyan);
+  }
+
+  .skill-cell__items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-ink-2);
+  }
 }
