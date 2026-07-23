@@ -223,4 +223,110 @@
     left: var(--gutter);
     top: var(--space-3);
   }
+
+  .panel {
+    background: var(--color-paper);
+    border: var(--border-w) solid var(--color-ink);
+    box-shadow: var(--shadow);
+  }
+
+  .panel--lift {
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .panel--lift:hover,
+  .panel--lift:focus-within {
+    transform: translate(-4px, -4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel--lift:hover,
+    .panel--lift:focus-within {
+      transform: none;
+      box-shadow: var(--shadow-lg);
+    }
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0.7rem 1.1rem;
+    border: var(--border-w) solid var(--color-ink);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .btn--primary { background: var(--color-cyan); color: var(--color-ink); }
+  .btn--secondary { background: var(--color-paper); color: var(--color-ink); }
+
+  .btn:hover,
+  .btn:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn--primary:hover { background: var(--color-cyan-press); }
+
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-press);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover, .btn:focus-visible, .btn:active { transform: none; }
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tag {
+    font-size: 0.6875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--color-ink);
+    padding: 0.2rem 0.45rem;
+  }
+
+  .bullet-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .bullet {
+    display: flex;
+    gap: var(--space-3);
+    color: var(--color-ink-2);
+    line-height: 1.5;
+  }
+
+  .bullet::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.55em;
+    background: var(--color-cyan);
+    border: 1px solid var(--color-ink);
+  }
 }
