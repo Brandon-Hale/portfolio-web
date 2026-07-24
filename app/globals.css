@@ -1,6 +1,10 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/**
+ * Tailwind v4. Only the preflight reset is imported: this site styles itself
+ * through the tokens and component classes below, so the utility engine and
+ * theme variables would ship bytes nothing uses.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/preflight" layer(base);
 
 /**
  * Design tokens for the neo-brutalist system. This block is the specification:

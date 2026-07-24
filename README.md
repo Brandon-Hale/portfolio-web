@@ -2,8 +2,8 @@
 
 Personal portfolio and CV site for Brandon Hale — software engineer, Perth WA.
 
-Next.js 15 (App Router, static export) + TypeScript strict, Tailwind for layout
-with CSS custom properties for the design tokens, and `motion` for animation.
+Next.js 16 (App Router, static export) + TypeScript strict, hand-written CSS
+driven by custom properties for the design tokens, and `motion` for animation.
 
 ## Getting started
 
@@ -44,7 +44,8 @@ deploying.
   border weights, hard shadow offsets, type scale, easing. Compose them rather
   than inventing new values.
 - **Component styling** goes in the `@layer components` block of the same file,
-  using BEM-ish class names. Tailwind covers layout and spacing only.
+  using BEM-ish class names. Tailwind supplies its preflight reset and nothing
+  else — there are no utility classes in the markup.
 - **Motion** respects `prefers-reduced-motion` everywhere: no transforms, no
   marquee. Content is visible without JS — elements are only staged hidden once
   Motion has loaded.

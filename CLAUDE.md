@@ -76,7 +76,9 @@ The design's conviction is the point. Restraint in motion, not in form.
 
 - TypeScript strict. No `any`.
 - Server components by default. `"use client"` only where Motion requires it.
-- Tailwind for layout and spacing. CSS custom properties for the design tokens.
+- All styling is hand-written CSS in `app/globals.css`, driven by the custom
+  properties under `:root`. Tailwind is present for its preflight reset only —
+  no utility classes, no `@apply`.
 - Component-level styling goes in the `@layer components` block in
   `app/globals.css`, using BEM-ish class names, not inline styles.
 - Meaningful names, minimal comments, no dead code.
