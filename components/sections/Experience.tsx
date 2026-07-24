@@ -50,7 +50,7 @@ function RoleBody({ role }: { role: Role }) {
  */
 export function Experience() {
   return (
-    <SectionShell id="experience" meta={sections.experience}>
+    <SectionShell id="experience" meta={sections.experience} ground="tinted">
       <div className="role-stack">
         {roles.map((role, index) => (
           <Reveal key={role.id} index={index}>

@@ -15,7 +15,7 @@ const HREFS: Record<ContactLinkKey, string> = {
 
 export function Contact() {
   return (
-    <SectionShell id="contact" meta={sections.contact}>
+    <SectionShell id="contact" meta={sections.contact} ground="tinted">
       <div className="contact">
         <p className="text-h1 contact__shout">
           {contact.headlineLines.map((line) => (
@@ -46,7 +46,6 @@ export function Contact() {
             </li>
           ))}
         </ul>
-        <p className="contact__colophon mono">{contact.colophon.join(" · ")}</p>
       </div>
     </SectionShell>
   );

@@ -126,6 +126,15 @@
     border-top: var(--border-w) solid var(--color-ink);
   }
 
+  .section--tinted { background: var(--color-paper-2); }
+  .section--accent { background: var(--color-cyan-pale); }
+
+  .section__heading { margin-top: var(--space-4); }
+
+  .section__note { margin-top: var(--space-2); }
+
+  .section__body { margin-top: var(--space-6); }
+
   .mono {
     font-family: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
   }
@@ -557,12 +566,15 @@
 
   .role { padding: var(--space-5); }
 
+  /**
+   * Narrow screens stack the head: side by side, the meta column is flex:none
+   * and crushes the org name into a two-or-three-word-per-line column beside
+   * it. The row only comes back when there is width for both.
+   */
   .role__head {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--space-4);
+    flex-direction: column;
+    gap: var(--space-3);
     padding-bottom: var(--space-4);
     margin-bottom: var(--space-4);
     border-bottom: var(--border-w) solid var(--color-ink);
@@ -576,7 +588,17 @@
     color: var(--color-ink-3);
   }
 
-  .role__meta { text-align: right; flex: none; }
+  @media (min-width: 700px) {
+    .role__head {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+
+    .role__meta { text-align: right; flex: none; }
+  }
 
   .role__own {
     display: inline-block;
@@ -614,55 +636,79 @@
 
   .role__tags { margin-top: var(--space-5); }
 
-  .project-grid {
-    display: grid;
-    gap: var(--space-6);
+  /**
+   * Projects read as full-width rows, not panels: the rule above each entry is
+   * the only division, so the section stays flat against the carded sections
+   * either side of it.
+   */
+  .project-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  @media (min-width: 900px) {
-    .project-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
+  /**
+   * Source order is the narrow-screen order — name, meta, tags, blurb. Wide
+   * screens lift the tags into the first row beside the name; grid areas do
+   * that without a second copy of the markup.
+   */
   .project {
-    padding: var(--space-5);
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+    display: grid;
+    grid-template-areas: "name" "meta" "tags" "blurb";
+    padding-block: var(--space-6);
+    border-top: var(--border-w) solid var(--color-ink);
   }
 
-  .project__head {
-    padding-bottom: var(--space-4);
-    margin-bottom: var(--space-4);
-    border-bottom: var(--border-w) solid var(--color-ink);
+  .project__name { grid-area: name; margin: 0; }
+
+  .project__link {
+    border-bottom: 2px solid transparent;
+    transition: border-color var(--dur-base) var(--ease-out);
   }
 
-  .project__name { margin: 0; }
+  .project__link:hover { border-bottom-color: var(--color-cyan); }
 
-  .project__role {
-    margin: var(--space-2) 0 0;
-    font-size: 0.75rem;
-    color: var(--color-ink-3);
-  }
+  .project__arrow { white-space: pre; }
 
   .project__meta {
-    margin: var(--space-1) 0 0;
+    grid-area: meta;
+    margin: var(--space-3) 0 0;
     font-size: 0.6875rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-ink-3);
   }
 
-  .project__blurb { color: var(--color-ink-2); margin: 0; }
-  .project__tags { margin-top: var(--space-4); }
+  /* A range must never break across lines mid-date. */
+  .project__dates { white-space: nowrap; }
 
-  .project__link {
-    margin-top: auto;
-    padding-top: var(--space-4);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    border-bottom: 2px solid var(--color-cyan);
-    align-self: flex-start;
+  .project__tags {
+    grid-area: tags;
+    margin-top: var(--space-4);
+    justify-content: flex-start;
+  }
+
+  .project__blurb {
+    grid-area: blurb;
+    margin: var(--space-4) 0 0;
+    color: var(--color-ink-2);
+  }
+
+  @media (min-width: 700px) {
+    .project {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "name  tags"
+        "meta  meta"
+        "blurb blurb";
+      column-gap: var(--space-5);
+    }
+
+    .project__tags {
+      margin-top: 0;
+      justify-content: flex-end;
+      align-self: start;
+    }
   }
 
   .skill-grid {
@@ -708,12 +754,11 @@
 
   .edu { padding: var(--space-5); }
 
+  /* Stacks on narrow screens for the same reason as .role__head. */
   .edu__head {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--space-4);
+    flex-direction: column;
+    gap: var(--space-3);
     padding-bottom: var(--space-4);
     margin-bottom: var(--space-4);
     border-bottom: var(--border-w) solid var(--color-ink);
@@ -721,7 +766,17 @@
 
   .edu__org { margin: 0; }
   .edu__award { margin: var(--space-2) 0 0; font-size: 0.8125rem; color: var(--color-ink-3); }
-  .edu__meta { text-align: right; flex: none; }
+  @media (min-width: 700px) {
+    .edu__head {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+
+    .edu__meta { text-align: right; flex: none; }
+  }
   .edu__when { margin: 0; font-size: 0.75rem; }
   .edu__location { margin: var(--space-1) 0 0; font-size: 0.75rem; color: var(--color-ink-3); }
 
@@ -785,6 +840,13 @@
   .vol__role { margin: var(--space-2) 0 0; font-size: 0.75rem; color: var(--color-ink-3); }
   .vol__when { margin: var(--space-1) 0 var(--space-4); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink-3); }
 
+  /* The card floats on the accent ground, so it carries its own inset. */
+  .about-card { padding: var(--space-6); }
+
+  @media (min-width: 700px) {
+    .about-card { padding: var(--space-7); }
+  }
+
   .about { max-width: var(--measure); }
   .about__para { margin: 0 0 var(--space-4); }
   .about__signoff { font-size: 0.8125rem; color: var(--color-ink-3); }
@@ -799,7 +861,7 @@
     gap: var(--space-5);
     list-style: none;
     padding: 0;
-    margin: var(--space-6) 0 0;
+    margin: var(--space-7) 0 0;
   }
 
   .contact__link {
@@ -824,12 +886,4 @@
   }
 
   .contact__actions { margin-top: var(--space-6); }
-
-  .contact__colophon {
-    margin: var(--space-8) 0 0;
-    font-size: 0.6875rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-ink-3);
-  }
 }

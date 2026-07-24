@@ -101,7 +101,6 @@ export const contact: {
   action: ContactLink;
   /** Profile links, each rendered with its mark. */
   links: ProfileLink[];
-  colophon: string[];
 } = {
   headlineLines: ["Let's build", "something."],
   lede: "Whether you are hiring, building something, or just want to compare notes on AI and testing, I would like to hear about it. Email reaches me fastest.",
@@ -111,5 +110,4 @@ export const contact: {
     { key: "linkedin", label: "LinkedIn" },
     { key: "x", label: "Twitter" },
   ],
-  colophon: ["Perth, Western Australia"],
 };
