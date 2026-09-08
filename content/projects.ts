@@ -3,6 +3,27 @@ import { accent, type Project } from "./types";
 /** Newest first, by start date. */
 export const projects: Project[] = [
   {
+    id: "pit-marketdata",
+    name: ["Point-in-Time ", accent("Market Data")],
+    mark: { initials: "PIT" },
+    role: "Creator · open-source",
+    start: "2026-09",
+    end: "2026-09",
+    kind: "Data infrastructure",
+    blurb:
+      "A warehouse for US equity data built so a backtest can only ever see what was knowable on the day, rather than history a vendor has quietly rewritten underneath it. Every fact carries both the date it is about and the instant it was learned, so asking what Apple closed at on 15 June 2020 returns $342.99 — not the $85.75 it was re-based to after the split. A scheduled Lambda ingests to Parquet on S3, DynamoDB holds the watchlist and cursors, and DuckDB reads the files in place.",
+    tags: [
+      "C#",
+      "AWS Lambda",
+      "S3",
+      "DynamoDB",
+      "EventBridge",
+      "Terraform",
+      "DuckDB",
+    ],
+    href: "https://github.com/Brandon-Hale/pit-marketdata",
+  },
+  {
     id: "prediction-market-bot",
     name: ["Poly", accent("market"), " Trading Bot"],
     mark: { initials: "PM" },
