@@ -1,35 +1,48 @@
 import { strong, type Certification, type Education, type Program } from "./types";
 
-export const education: Education = {
-  org: "Curtin University",
-  mark: { initials: "CU" },
-  award: "Bachelor of Computing, Software Engineering",
-  start: "2022-02",
-  end: "2025-11",
-  location: "Perth, WA",
-  concentrations: [
-    "Distributed Systems",
-    "Cloud Computing",
-    "Artificial Intelligence",
-  ],
-  cwa: "78%",
-  coursework: [
-    "Cloud Computing",
-    "Data Structures & Algorithms",
-    "Distributed Computing",
-    "Design & Analysis of Algorithms",
-    "Object-Oriented Programming",
-    "Software Architecture & Extensible Design",
-    "Statistics",
-    "Database Systems",
-    "Mobile Application Development",
-    "Software Testing",
-  ],
-  highlights: [
-    "Committee member of the Computer Science Students Association (ComSSA).",
-  ],
-  tags: ["Distributed systems", "Cloud computing", "Artificial intelligence"],
-};
+export const degrees: Education[] = [
+  {
+    org: "Queensland University of Technology",
+    mark: { initials: "QUT" },
+    award: "Graduate Diploma in Artificial Intelligence",
+    end: "2027",
+    expected: true,
+    concentrations: [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Generative AI",
+    ],
+  },
+  {
+    org: "Curtin University",
+    mark: { initials: "CU" },
+    award: "Bachelor of Computing, Software Engineering",
+    start: "2022-02",
+    end: "2025-11",
+    location: "Perth, WA",
+    concentrations: [
+      "Distributed Systems",
+      "Cloud Computing",
+      "Artificial Intelligence",
+    ],
+    cwa: "78%",
+    coursework: [
+      "Cloud Computing",
+      "Data Structures & Algorithms",
+      "Distributed Computing",
+      "Design & Analysis of Algorithms",
+      "Object-Oriented Programming",
+      "Software Architecture & Extensible Design",
+      "Statistics",
+      "Database Systems",
+      "Mobile Application Development",
+      "Software Testing",
+    ],
+    highlights: [
+      "Committee member of the Computer Science Students Association (ComSSA).",
+    ],
+  },
+];
 
 export const programs: Program[] = [
   {

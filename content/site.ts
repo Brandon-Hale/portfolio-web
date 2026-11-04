@@ -59,6 +59,7 @@ export const ui = {
   courseworkLabel: "Coursework",
   concentrationsLabel: "Concentrations",
   cwaLabel: "CWA",
+  expected: "Expected",
   skipToContent: "Skip to content",
 };
 

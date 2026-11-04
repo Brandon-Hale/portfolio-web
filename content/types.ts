@@ -95,14 +95,17 @@ export interface Education {
   org: string;
   mark: Mark;
   award: Rich;
-  start: string;
+  /** Omitted when only the completion date is known. */
+  start?: string;
   end: string;
-  location: string;
+  /** True while the award is still in progress; `end` is then the expected completion. */
+  expected?: boolean;
+  location?: string;
   concentrations: string[];
-  cwa: Rich;
-  coursework: string[];
-  highlights: Rich[];
-  tags: Rich[];
+  cwa?: Rich;
+  coursework?: string[];
+  highlights?: Rich[];
+  tags?: Rich[];
 }
 
 export interface Volunteer {

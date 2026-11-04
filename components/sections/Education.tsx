@@ -1,5 +1,5 @@
-import { certifications, education, programs, sections, ui } from "@/content";
-import { formatRange } from "@/lib/dates";
+import { certifications, degrees, programs, sections, ui } from "@/content";
+import { formatMonth, formatRange } from "@/lib/dates";
 import { targetProps } from "@/lib/links";
 import { Bullet } from "../Bullet";
 import { Panel } from "../Panel";
@@ -7,65 +7,86 @@ import { Reveal } from "../Reveal";
 import { RichText } from "../RichText";
 import { SectionShell } from "../SectionShell";
 import { Tag } from "../Tag";
+import type { Education as Degree } from "@/content/types";
+
+function degreeDates({ start, end, expected }: Degree): string {
+  const finish = expected ? `${ui.expected} ${formatMonth(end)}` : formatMonth(end);
+  if (start === undefined) return finish;
+  return expected ? `${formatMonth(start)} — ${finish}` : formatRange(start, end);
+}
 
 export function Education() {
   return (
     <SectionShell id="education" meta={sections.education}>
-      <Reveal>
-        <Panel as="article" className="edu">
-          <header className="edu__head">
-            <div>
-              <h3 className="text-h3 edu__org">{education.org}</h3>
-              <p className="edu__award mono">
-                <RichText value={education.award} />
-              </p>
-            </div>
-            <div className="edu__meta">
-              <p className="edu__when mono">
-                {formatRange(education.start, education.end)}
-              </p>
-              <p className="edu__location mono">{education.location}</p>
-            </div>
-          </header>
+      <ul className="edu-list">
+        {degrees.map((degree, index) => (
+          <Reveal key={degree.org} as="li" index={index}>
+            <Panel as="article" className="edu">
+              <header className="edu__head">
+                <div>
+                  <h3 className="text-h3 edu__org">{degree.org}</h3>
+                  <p className="edu__award mono">
+                    <RichText value={degree.award} />
+                  </p>
+                </div>
+                <div className="edu__meta">
+                  <p className="edu__when mono">{degreeDates(degree)}</p>
+                  {degree.location !== undefined && (
+                    <p className="edu__location mono">{degree.location}</p>
+                  )}
+                </div>
+              </header>
 
-          <dl className="edu__facts">
-            <div className="edu__fact">
-              <dt className="edu__fact-key mono">{ui.concentrationsLabel}</dt>
-              <dd className="edu__fact-value text-body-s">
-                {education.concentrations.join(" · ")}
-              </dd>
-            </div>
-            <div className="edu__fact">
-              <dt className="edu__fact-key mono">{ui.cwaLabel}</dt>
-              <dd className="edu__fact-value text-body-s">
-                <RichText value={education.cwa} />
-              </dd>
-            </div>
-            <div className="edu__fact">
-              <dt className="edu__fact-key mono">{ui.courseworkLabel}</dt>
-              <dd className="edu__fact-value text-body-s">
-                {education.coursework.join(" · ")}
-              </dd>
-            </div>
-          </dl>
+              <dl className="edu__facts">
+                <div className="edu__fact">
+                  <dt className="edu__fact-key mono">
+                    {ui.concentrationsLabel}
+                  </dt>
+                  <dd className="edu__fact-value text-body-s">
+                    {degree.concentrations.join(" · ")}
+                  </dd>
+                </div>
+                {degree.cwa !== undefined && (
+                  <div className="edu__fact">
+                    <dt className="edu__fact-key mono">{ui.cwaLabel}</dt>
+                    <dd className="edu__fact-value text-body-s">
+                      <RichText value={degree.cwa} />
+                    </dd>
+                  </div>
+                )}
+                {degree.coursework !== undefined && (
+                  <div className="edu__fact">
+                    <dt className="edu__fact-key mono">{ui.courseworkLabel}</dt>
+                    <dd className="edu__fact-value text-body-s">
+                      {degree.coursework.join(" · ")}
+                    </dd>
+                  </div>
+                )}
+              </dl>
 
-          <ul className="bullet-list edu__highlights">
-            {education.highlights.map((highlight, index) => (
-              <Bullet key={index}>
-                <RichText value={highlight} />
-              </Bullet>
-            ))}
-          </ul>
+              {degree.highlights !== undefined && (
+                <ul className="bullet-list edu__highlights">
+                  {degree.highlights.map((highlight, highlightIndex) => (
+                    <Bullet key={highlightIndex}>
+                      <RichText value={highlight} />
+                    </Bullet>
+                  ))}
+                </ul>
+              )}
 
-          <ul className="tag-list edu__tags">
-            {education.tags.map((tag, index) => (
-              <Tag key={index}>
-                <RichText value={tag} />
-              </Tag>
-            ))}
-          </ul>
-        </Panel>
-      </Reveal>
+              {degree.tags !== undefined && (
+                <ul className="tag-list edu__tags">
+                  {degree.tags.map((tag, tagIndex) => (
+                    <Tag key={tagIndex}>
+                      <RichText value={tag} />
+                    </Tag>
+                  ))}
+                </ul>
+              )}
+            </Panel>
+          </Reveal>
+        ))}
+      </ul>
 
       <h3 className="text-h4 certs__heading">{ui.programsHeading}</h3>
       <ul className="certs">
