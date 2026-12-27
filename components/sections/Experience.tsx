@@ -45,7 +45,7 @@ function RoleBody({ role }: { role: Role }) {
 }
 
 /**
- * One Panel per role. Mockingbird leads and carries the own-venture marker.
+ * One Panel per role. Own ventures carry the own-venture marker.
  * Intellect Systems renders as one card with two titled stint groups.
  */
 export function Experience() {

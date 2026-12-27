@@ -34,8 +34,7 @@ Data files: `profile.ts`, `roles.ts`, `projects.ts`, `education.ts` (also
 certifications), `skills.ts`, `proof.ts`, `volunteer.ts`, `marquee.ts`,
 `site.ts`.
 
-`profile.about` is still an unfilled `todo()` gap and renders as a visible
-marker on the page. Nothing fails the build over it, so check the page before
+An unfilled `todo()` gap renders as a visible marker on the page. Nothing fails the build over it, so check the page before
 deploying.
 
 ## Design system

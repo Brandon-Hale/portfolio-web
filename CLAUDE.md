@@ -6,7 +6,7 @@ Personal portfolio and CV site for Brandon Hale. Software engineer, Perth WA.
 
 A single-page Next.js app, statically exported. One route renders every section
 in order: hero, proof, experience, projects, skills, education, volunteering,
-about, contact. There are no other pages and no server runtime.
+contact. There are no other pages and no server runtime.
 
 - `app/` — layout, the page, metadata, structured data, and `globals.css`.
 - `components/` — presentational pieces. `components/sections/` holds one
@@ -68,7 +68,7 @@ Do not soften the design. Specifically, do not:
 - Reintroduce scroll-scrubbed animation, sticky-stacking sections, or
   scroll-velocity coupling — the motion budget is deliberately small
 - Centre the body text or introduce a narrow max-width reading column outside
-  About and the contact lede
+  the hero and contact ledes
 
 The design's conviction is the point. Restraint in motion, not in form.
 
@@ -100,8 +100,7 @@ as his to write:
 
 - Do not invent skills, tools, employers, metrics or dates. If a fact is not
   already in `content/`, ask for it.
-- Do not generate first-person voice copy — the about paragraphs, the lede,
-  the tagline — from resume material. That reads like a cover letter. Draft
+- Do not generate first-person voice copy — the lede, the tagline — from resume material. That reads like a cover letter. Draft
   only from what Brandon actually says, and offer it back for a rewrite.
 - Unfinished copy is modelled as a `todo()` segment and renders as a visible
   marker on the page. Nothing fails the build over it, so check the page

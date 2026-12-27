@@ -17,7 +17,7 @@ function degreeDates({ start, end, expected }: Degree): string {
 
 export function Education() {
   return (
-    <SectionShell id="education" meta={sections.education}>
+    <SectionShell id="education" meta={sections.education} ground="accent">
       <ul className="edu-list">
         {degrees.map((degree, index) => (
           <Reveal key={degree.org} as="li" index={index}>

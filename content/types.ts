@@ -165,11 +165,6 @@ export interface Profile {
   availability: Rich;
   tagline: string;
   lede: Rich;
-  about: Rich[];
-  signoff: string;
-  /** Path under /public. When unset, the About portrait shows a placeholder. */
-  photo?: string;
-  photoAlt: string;
   email: string;
   github: string;
   linkedin: string;

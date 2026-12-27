@@ -1,4 +1,3 @@
-import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
@@ -25,7 +24,6 @@ export default function Page() {
         <Skills />
         <Education />
         <Volunteer />
-        <About />
         <Contact />
       </main>
     </>
